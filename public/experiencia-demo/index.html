@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#edf2f7">
-  <meta name="description" content="Explora uma casa inteligente IntegroLink em 3D. Controlos, energia e alertas com dados fictícios.">
+  <meta name="description" content="Explora uma moradia inteligente IntegroLink em 3D: luz, estores, clima, piscina, segurança e energia solar, com dados simulados.">
   <title>IntegroLink Casa · Demonstração interativa</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" type="module"></script>
@@ -29,30 +29,36 @@
       <div class="house-toolbar">
         <div><h2 id="house-title">Toda a casa</h2><span class="house-mode"><i></i><span id="house-mode">Em casa</span></span></div>
         <div class="house-tools" aria-label="Controlos da maquete">
+          <button class="day-night" id="day-night" type="button" aria-pressed="false" aria-label="Mudar para noite"></button>
           <button class="icon-button" id="house-zoom-out" type="button" aria-label="Afastar" title="Afastar">−</button>
           <button class="icon-button" id="house-zoom-in" type="button" aria-label="Aproximar" title="Aproximar">+</button>
           <button class="icon-button" id="house-overview" type="button" aria-label="Vista geral" title="Vista geral"></button>
         </div>
       </div>
       <div id="house-viewport">
-        <div class="house-loading" id="house-loading">A preparar a casa 3D…</div>
+        <div class="house-loading" id="house-loading">A preparar a moradia 3D…</div>
         <div id="house-labels"></div>
+        <div class="level-switch" role="group" aria-label="Piso visível na casa 3D">
+          <button type="button" data-level="all" aria-pressed="true">Exterior</button>
+          <button type="button" data-level="0" aria-pressed="false">Rés-do-chão</button>
+          <button type="button" data-level="1" aria-pressed="false">1.º andar</button>
+        </div>
       </div>
       <div class="house-footer">
         <label for="house-room-picker">Divisão</label>
-        <span id="house-hint">Toca numa divisão ou nos controlos sobre a casa. Arrasta para rodar.</span>
+        <span id="house-hint">Toca na casa para entrar. Arrasta para rodar.</span>
       </div>
     </section>
   </div>
   <dialog id="welcome" aria-labelledby="welcome-title">
     <img src="./integrolink.svg" alt="IntegroLink">
     <h1 id="welcome-title">Demonstração interativa IntegroLink</h1>
-    <p>A aplicação permite controlar iluminação, estores e outros equipamentos. A maquete 3D apresenta o efeito de cada comando e permite explorar as divisões da casa.</p>
+    <p>Controla uma moradia completa a partir da app: luzes, estores, clima, piscina, alarme, câmaras e energia solar. A casa 3D ao lado responde a cada comando.</p>
     <dl class="welcome-devices">
       <div><dt>Computador, iPad ou tablet</dt><dd>Formato recomendado. A aplicação e a maquete 3D são apresentadas lado a lado, permitindo acompanhar os efeitos dos comandos em tempo real.</dd></div>
       <div><dt>Telemóvel</dt><dd>A experiência começa na aplicação. Os botões <strong>Ver casa 3D</strong> e <strong>Voltar à app</strong>, no topo do ecrã, permitem alternar entre as duas vistas.</dd></div>
     </dl>
-    <div class="welcome-example"><strong>Exemplo de utilização</strong><span>Para simular um alerta, ative o modo Ausente na aplicação e ligue a luz do quarto na maquete. O aviso fica disponível em Mais › Atividade.</span></div>
+    <div class="welcome-example"><strong>Experimenta</strong><span>Muda para a noite no botão do relógio, escolhe o cenário <b>Festa na piscina</b> e toca à campainha em Segurança. Usa Exterior, Rés-do-chão e 1.º andar para espreitar cada piso.</span></div>
     <p class="small">A demonstração utiliza uma casa e dados simulados.</p>
     <form method="dialog"><button class="action primary" autofocus>Iniciar demonstração</button></form>
   </dialog>
