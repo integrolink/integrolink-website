@@ -36,99 +36,62 @@ const icon = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox
 const bubble = (name, tone = '') => `<span class="icon-bubble ${tone}">${icon(name)}</span>`;
 
 const rooms = [
-  {id:'sala',name:'Sala',icon:'sofa',floor:0}, {id:'cozinha',name:'Cozinha',icon:'cozinha',floor:0},
-  {id:'escritorio',name:'Escritório',icon:'computador',floor:0}, {id:'entrada',name:'Entrada',icon:'porta',floor:0},
-  {id:'garagem',name:'Garagem',icon:'carro',floor:0}, {id:'tecnica',name:'Lavandaria e técnica',icon:'ferramenta',floor:0},
+  {id:'sala',name:'Sala',icon:'sofa',floor:0}, {id:'entrada',name:'Entrada',icon:'porta',floor:0},
+  {id:'garagem',name:'Garagem',icon:'carro',floor:0},
   {id:'suite',name:'Suite',icon:'cama',floor:1}, {id:'quarto',name:'Quarto',icon:'noite',floor:1},
-  {id:'banho',name:'Casa de banho',icon:'banho',floor:1},
   {id:'exterior',name:'Jardim',icon:'flor',floor:'ext'}, {id:'piscina',name:'Piscina',icon:'piscina',floor:'ext'},
 ];
 const floors = [[0,'Rés-do-chão'],[1,'1.º andar'],['ext','Exterior']];
 // g indica o género e número da palavra, para escrever "Ligada", "Abertos", etc.
+// room:null = equipamento que existe na casa mas não aparece na app (usado por cenários e automatizações).
 const devices = [
   {id:'sala-luz',name:'Luz da sala',room:'sala',type:'light',icon:'luz',g:'f',initial:true},
   {id:'rgb',name:'Fita LED ambiente',room:'sala',type:'light',icon:'luz',g:'f',initial:false,colors:'color'},
-  {id:'sala-estore',name:'Estores da sala',room:'sala',type:'cover',icon:'estore',g:'mp',initial:true},
+  {id:'sala-estore',name:'Estores da sala',short:'Estores',room:'sala',type:'cover',icon:'estore',g:'mp',initial:true},
   {id:'tv',name:'Televisão',room:'sala',type:'switch',icon:'tv',g:'f',initial:false},
-  {id:'audio-sala',name:'Colunas da sala',room:'sala',type:'media',icon:'musica',g:'fp',initial:false},
-  {id:'clima',name:'Ar condicionado',room:'sala',type:'climate',icon:'temperatura',g:'m',initial:false,min:16,max:28,target:22,now:'24,1 °C na sala'},
-  {id:'cozinha-luz',name:'Luz da cozinha',room:'cozinha',type:'light',icon:'luz',g:'f',initial:true},
-  {id:'bancada',name:'Luz da bancada',room:'cozinha',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'exaustor',name:'Exaustor',room:'cozinha',type:'switch',icon:'atividade',g:'m',initial:false},
-  {id:'office-luz',name:'Luz do escritório',room:'escritorio',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'secretaria',name:'Candeeiro de secretária',room:'escritorio',type:'light',icon:'luz',g:'m',initial:false},
-  {id:'office-estore',name:'Estore do escritório',room:'escritorio',type:'cover',icon:'estore',g:'m',initial:true},
-  {id:'tomada',name:'Tomada da secretária',room:'escritorio',type:'switch',icon:'energia',g:'f',initial:false},
+  {id:'cozinha-luz',name:'Luz da cozinha',room:null,type:'light',icon:'luz',g:'f',initial:true},
   {id:'entrada-luz',name:'Luz da entrada',room:'entrada',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'fechadura',name:'Fechadura da porta',room:'entrada',type:'lock',icon:'cadeado',g:'f',initial:true},
-  {id:'presenca',name:'Luz ao abrir a porta',room:'entrada',type:'switch',icon:'seguranca',g:'f',initial:true,auto:true,detail:'Acende a entrada quando a porta abre'},
+  {id:'fechadura',name:'Fechadura da porta',room:null,type:'lock',icon:'cadeado',g:'f',initial:true},
   {id:'garagem-luz',name:'Luz da garagem',room:'garagem',type:'light',icon:'luz',g:'f',initial:false},
   {id:'portao',name:'Portão da garagem',room:'garagem',type:'cover',icon:'carro',g:'m',initial:false},
-  {id:'carregador',name:'Carregador elétrico',room:'garagem',type:'switch',icon:'energia',g:'m',initial:true},
-  {id:'portao-auto',name:'Fecho automático dos portões',room:'garagem',type:'switch',icon:'portao',g:'m',initial:true,auto:true,detail:'Fecha os portões alguns segundos depois de abrir'},
-  {id:'tecnica-luz',name:'Luz da lavandaria',room:'tecnica',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'solar',name:'Produção fotovoltaica',room:'tecnica',type:'info',icon:'sol'},
-  {id:'bateria',name:'Bateria doméstica',room:'tecnica',type:'info',icon:'bateria'},
-  {id:'agua-quente',name:'Termoacumulador',room:'tecnica',type:'climate',icon:'agua',g:'m',initial:false,min:40,max:65,target:55,now:'49 °C no depósito'},
-  {id:'valvula',name:'Válvula de água',room:'tecnica',type:'valve',icon:'valvula',g:'f',initial:true},
-  {id:'solar-prioridade',name:'Carregar com excedente solar',room:'tecnica',type:'switch',icon:'sol',g:'m',initial:true,auto:true,detail:'O carro carrega primeiro com energia dos painéis'},
+  {id:'carregador',name:'Carregador do carro',room:'garagem',type:'switch',icon:'energia',g:'m',initial:true},
+  {id:'valvula',name:'Válvula de água',room:null,type:'valve',icon:'valvula',g:'f',initial:true},
   {id:'suite-luz',name:'Luz da suite',room:'suite',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'leitura',name:'Candeeiros de cabeceira',room:'suite',type:'light',icon:'luz',g:'mp',initial:false},
-  {id:'suite-cortinas',name:'Cortinas da suite',room:'suite',type:'cover',icon:'cortina',g:'fp',initial:true},
   {id:'suite-estore',name:'Estore da suite',room:'suite',type:'cover',icon:'estore',g:'m',initial:true},
-  {id:'clima-suite',name:'Ar condicionado da suite',room:'suite',type:'climate',icon:'temperatura',g:'m',initial:false,min:16,max:28,target:21,now:'23,2 °C na suite'},
   {id:'quarto-luz',name:'Luz do quarto',room:'quarto',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'presenca-noite',name:'Luz de presença',room:'quarto',type:'light',icon:'luz',g:'f',initial:false},
   {id:'quarto-estore',name:'Estore do quarto',room:'quarto',type:'cover',icon:'estore',g:'m',initial:true},
-  {id:'clima-quarto',name:'Ar condicionado do quarto',room:'quarto',type:'climate',icon:'temperatura',g:'m',initial:false,min:16,max:28,target:21,now:'23,5 °C no quarto'},
-  {id:'banho-luz',name:'Luz da casa de banho',room:'banho',type:'light',icon:'luz',g:'f',initial:false},
-  {id:'piso-radiante',name:'Piso radiante',room:'banho',type:'climate',icon:'onda',g:'m',initial:false,min:18,max:30,target:24,now:'21 °C no chão'},
-  {id:'toalheiro',name:'Toalheiro elétrico',room:'banho',type:'switch',icon:'onda',g:'m',initial:false},
-  {id:'exterior-luz',name:'Iluminação do jardim',room:'exterior',type:'light',icon:'luz',g:'f',initial:false},
+  {id:'exterior-luz',name:'Luzes do jardim',room:'exterior',type:'light',icon:'luz',g:'fp',initial:false},
   {id:'pergola',name:'Luzes da pérgula',room:'exterior',type:'light',icon:'luz',g:'fp',initial:false},
-  {id:'pergola-lamelas',name:'Lamelas da pérgula',room:'exterior',type:'cover',icon:'pergola',g:'fp',initial:true},
-  {id:'portao-entrada',name:'Portão de entrada',room:'exterior',type:'cover',icon:'portao',g:'m',initial:false},
-  {id:'rega',name:'Rega do relvado',room:'exterior',type:'switch',icon:'agua',g:'f',initial:false},
-  {id:'rega-canteiros',name:'Rega gota a gota dos canteiros',room:'exterior',type:'switch',icon:'flor',g:'f',initial:false},
-  {id:'rega-auto',name:'Rega inteligente',room:'exterior',type:'switch',icon:'agua',g:'f',initial:true,auto:true,detail:'Adia a rega quando a previsão indica chuva'},
-  {id:'piscina-luz',name:'Luz da piscina',room:'piscina',type:'light',icon:'luz',g:'f',initial:false,colors:'poolColor'},
+  {id:'portao-entrada',name:'Portão de entrada',short:'Portão',room:'exterior',type:'cover',icon:'portao',g:'m',initial:false},
+  {id:'rega',name:'Rega',room:'exterior',type:'switch',icon:'agua',g:'f',initial:false},
+  {id:'piscina-luz',name:'Luz da piscina',short:'Piscina',room:'piscina',type:'light',icon:'luz',g:'f',initial:false,colors:'poolColor'},
   {id:'cobertura',name:'Cobertura da piscina',room:'piscina',type:'cover',icon:'piscina',g:'f',initial:true},
-  {id:'bomba',name:'Filtração',room:'piscina',type:'switch',icon:'piscina',g:'f',initial:true},
-  {id:'piscina-calor',name:'Aquecimento da piscina',room:'piscina',type:'climate',icon:'temperatura',g:'m',initial:false,min:24,max:32,target:28,now:'Água a 26 °C'},
-  {id:'audio-piscina',name:'Coluna exterior',room:'piscina',type:'media',icon:'musica',g:'f',initial:false},
-  {id:'auto-anoitecer',name:'Ao anoitecer',room:null,type:'switch',icon:'noite',g:'m',initial:true,auto:true,detail:'Fecha os estores e acende o jardim'},
-  {id:'auto-agua',name:'Fuga de água',room:null,type:'switch',icon:'valvula',g:'f',initial:true,auto:true,detail:'Fecha a válvula de água automaticamente'},
-  {id:'auto-fumo',name:'Deteção de fumo',room:null,type:'switch',icon:'fumo',g:'f',initial:true,auto:true,detail:'Abre os estores, acende as luzes e desliga o ar condicionado'},
 ];
 const byId = Object.fromEntries(devices.map(device => [device.id, device]));
 const controllable = devices.filter(device => device.type !== 'info');
-const pages=[['casa','Casa','casa'],['divisoes','Divisões','divisoes'],['seguranca','Segurança','seguranca'],['energia','Energia','energia'],['mais','Mais','mais']];
-const shutters=['sala-estore','office-estore','suite-estore','quarto-estore'];
+const pages=[['casa','Casa','casa'],['divisoes','Divisões','divisoes'],['seguranca','Segurança','seguranca'],['energia','Energia','energia']];
+const shutters=['sala-estore','suite-estore','quarto-estore'];
 const setAll=(s,ids,value)=>{for(const id of ids)s.values[id]=value;};
 const lightsOff=(s,keep=[])=>{for(const device of devices)if(device.type==='light'&&!keep.includes(device.id))s.values[device.id]=false;};
 const scenes=[
-  {id:'morning',name:'Bom dia',icon:'sol',apply(s){
-    setAll(s,[...shutters,'suite-cortinas','cozinha-luz','audio-sala','toalheiro','piso-radiante'],true);
-    setAll(s,['leitura','presenca-noite','exterior-luz','pergola','piscina-luz'],false);s.alarm='off';
+  {id:'arrival',name:'Cheguei',icon:'casa',detail:'Desarma o alarme e acende a casa',apply(s){
+    s.alarm='off';s.values.fechadura=false;setAll(s,['entrada-luz','sala-luz','cozinha-luz','sala-estore','portao'],true);
   }},
-  {id:'arrival',name:'Cheguei',icon:'casa',apply(s){s.alarm='off';s.values.fechadura=false;setAll(s,['entrada-luz','sala-luz','sala-estore','clima'],true);}},
-  {id:'leave',name:'Saí de casa',icon:'cadeado',apply(s){
-    lightsOff(s);setAll(s,['tv','audio-sala','audio-piscina','clima','clima-suite','clima-quarto','exaustor','portao','portao-entrada','toalheiro'],false);
-    s.values.fechadura=true;s.door=false;s.alarm='away';
+  {id:'cinema',name:'Cinema',icon:'tv',detail:'Estores em baixo, LED e TV',apply(s){
+    setAll(s,['sala-estore','sala-luz','cozinha-luz'],false);setAll(s,['rgb','tv'],true);s.color='#9875ff';
   }},
-  {id:'cinema',name:'Cinema',icon:'tv',apply(s){setAll(s,['sala-estore','sala-luz'],false);setAll(s,['rgb','tv','audio-sala'],true);s.color='#9875ff';}},
-  {id:'pool',name:'Festa na piscina',icon:'piscina',apply(s){setAll(s,['piscina-luz','cobertura','bomba','audio-piscina','pergola','pergola-lamelas','exterior-luz'],true);}},
-  {id:'night',name:'Boa noite',icon:'noite',apply(s){
-    lightsOff(s);s.values['presenca-noite']=true;
-    setAll(s,[...shutters,'suite-cortinas','tv','audio-sala','audio-piscina','portao','portao-entrada'],false);
+  {id:'pool',name:'Festa na piscina',icon:'piscina',detail:'Anoitece e o jardim ganha vida',apply(s){
+    s.night=true;setAll(s,shutters,false);setAll(s,['piscina-luz','cobertura','pergola','exterior-luz','sala-luz','rgb'],true);s.poolColor='#a77bff';s.color='#ff739e';
+  }},
+  {id:'night',name:'Boa noite',icon:'noite',detail:'Tudo fechado e alarme de noite',apply(s){
+    s.night=true;lightsOff(s);setAll(s,[...shutters,'tv','portao','portao-entrada','cobertura','rega'],false);
     s.values.fechadura=true;s.door=false;s.alarm='night';
   }},
 ];
-const quickIds=['sala-luz','sala-estore','portao-entrada','portao','piscina-luz','clima'];
+const quickIds=['portao-entrada','piscina-luz','sala-estore'];
 const ambientColors=[['#ffc179','Âmbar'],['#9875ff','Lilás'],['#60caff','Azul'],['#ff739e','Rosa']];
 const poolColors=[['#3fd0ff','Azul'],['#36e2b4','Turquesa'],['#a77bff','Violeta'],['#fff4dc','Branco quente']];
 const alarmModes=[['off','Em casa','Alarme desarmado'],['night','Noite','Perímetro armado'],['away','Ausente','Alarme total armado']];
-const cameraNames={jardim:'Jardim',entrada:'Entrada',garagem:'Garagem'};
 const solarPeak=4600;
 const carLevel=62;
 const words={on:{m:'Ligado',f:'Ligada',mp:'Ligados',fp:'Ligadas'},off:{m:'Desligado',f:'Desligada',mp:'Desligados',fp:'Desligadas'},
@@ -139,13 +102,12 @@ function statusText(device,active){
   if(device.type==='lock')return active?'Trancada':'Destrancada';
   if(device.type==='valve')return active?'Aberta':'Fechada';
   if(device.type==='media')return active?'A tocar':'Em pausa';
-  if(device.auto)return active?'Ativa':'Desativada';
   return word(device,active?'on':'off');
 }
 
 const baseline=()=>({
-  alarm:'off',night:false,scene:null,color:'#9875ff',poolColor:'#3fd0ff',chargeStart:'22:00',chargeEnd:'08:00',chargeLimit:80,
-  door:false,events:[],cameraEvent:null,camera:'jardim',alarmAt:0,smokeAt:0,smoke:false,flood:false,visitor:null,batteryLevel:68,
+  alarm:'off',night:false,scene:null,color:'#9875ff',poolColor:'#3fd0ff',
+  door:false,events:[],cameraEvent:null,alarmAt:0,flood:false,visitor:null,batteryLevel:68,
   values:Object.fromEntries(controllable.map(device=>[device.id,device.initial])),
   targets:Object.fromEntries(devices.filter(device=>device.target).map(device=>[device.id,device.target])),
 });
@@ -174,43 +136,30 @@ const alarmMode=()=>alarmModes.find(([id])=>id===state.alarm);
 const isOn=id=>!!state.values[id];
 const route=()=>{
   const [page,roomId]=location.hash.slice(1).split('/');
-  return {page:[...pages.map(([id])=>id),'atividade'].includes(page)?page:'casa',room:rooms.find(item=>item.id===roomId)};
+  return {page:pages.some(([id])=>id===page)?page:'casa',room:rooms.find(item=>item.id===roomId)};
 };
 
 // ---------- Energia simulada ----------
-function inSchedule(){
-  const {chargeStart:start,chargeEnd:end}=state,time=demoTime();
-  return start===end||(start<end?time>=start&&time<end:time>=start||time<end);
-}
 function computeEnergy(){
-  const v=state.values,t=state.targets;
-  const parts={'Climatização':0,'Água quente':0,'Piscina':0,'Carregador':0,'Iluminação':0,'Outros':240};
-  parts['Iluminação']=devices.filter(device=>device.type==='light'&&v[device.id]).length*14;
-  if(v.clima)parts['Climatização']+=520+Math.max(0,24-t.clima)*55;
-  for(const id of ['clima-suite','clima-quarto'])if(v[id])parts['Climatização']+=360+Math.max(0,24-t[id])*40;
-  if(v['piso-radiante'])parts['Climatização']+=650;
-  if(v.toalheiro)parts['Climatização']+=300;
-  if(v['agua-quente'])parts['Água quente']+=1250;
-  if(v.bomba)parts['Piscina']+=750;
-  if(v['piscina-calor'])parts['Piscina']+=1900;
-  for(const [id,watts] of [['tv',110],['audio-sala',35],['audio-piscina',30],['exaustor',120],['tomada',90],['rega',60],['rega-canteiros',25]])if(v[id])parts['Outros']+=watts;
+  const v=state.values;
+  let base=260+devices.filter(device=>device.type==='light'&&v[device.id]).length*14;
+  if(v.tv)base+=110;
+  if(v.rega)base+=60;
+  if(v.cobertura)base+=750;
   const solar=state.night?0:solarPeak;
-  const baseLoad=Object.values(parts).reduce((a,b)=>a+b,0);
   let charger={status:'Em pausa',power:0};
   if(v.carregador){
-    const surplus=solar-baseLoad;
-    if(carLevel>=state.chargeLimit)charger={status:'Limite atingido',power:0};
-    else if(v['solar-prioridade']&&surplus>=1400)charger={status:'A carregar com energia solar',power:Math.min(Math.round(surplus/100)*100,7400)};
-    else if(inSchedule())charger={status:'A carregar · tarifa de vazio',power:3700};
-    else charger={status:v['solar-prioridade']?'À espera de excedente solar':'A aguardar o horário',power:0};
+    const surplus=solar-base;
+    if(surplus>=1400)charger={status:'A carregar com o sol',power:Math.min(Math.round(surplus/100)*100,7400)};
+    else if(state.night)charger={status:'A carregar · tarifa de vazio',power:3700};
+    else charger={status:'À espera de sol',power:0};
   }
-  parts['Carregador']=charger.power;
-  const load=baseLoad+charger.power;
+  const load=base+charger.power;
   const surplus=solar-load;
   let battery=0;
   if(surplus>0&&state.batteryLevel<100)battery=Math.min(surplus,3300);
   if(surplus<0&&state.batteryLevel>10)battery=-Math.min(-surplus,3300);
-  return {solar,load,battery,grid:load+battery-solar,parts,charger};
+  return {solar,load,battery,grid:load+battery-solar,charger};
 }
 
 // ---------- Componentes ----------
@@ -224,21 +173,17 @@ const swatches=(key,options,label)=>`<div class="color-options" role="group" ari
 function deviceRow(device,compact=false){
   const {id,name,type,icon:visual,min,max}=device;
   const active=isOn(id);
-  const tone=type==='light'&&active?'warm':(visual==='agua'||visual==='piscina'||type==='media')&&active?'green':'';
+  const tone=type==='light'&&active?'warm':(visual==='agua'||visual==='piscina')&&active?'green':'';
   const energy=state.energy;
   if(id==='solar')return row(bubble('sol',energy.solar?'green':''),name,energy.solar?`${kw(energy.solar)} agora · 14 painéis`:'Sem produção durante a noite');
   if(id==='bateria'){
     const flow=energy.battery>50?`a carregar ${kw(energy.battery)}`:energy.battery<-50?`a alimentar a casa · ${kw(energy.battery)}`:'em espera';
     return row(bubble('bateria','green'),name,`${state.batteryLevel}% · ${flow}`);
   }
-  if(device.auto)return row(bubble(visual),name,device.detail,toggle(id,name,active));
-  if(device.colors)return `<div class="equipment">${row(bubble(visual,tone),name,statusText(device,active),toggle(id,name,active))}${swatches(device.colors,device.colors==='color'?ambientColors:poolColors,'Cor da '+name.toLowerCase())}</div>`;
+  if(device.colors&&!compact)return `<div class="equipment">${row(bubble(visual,tone),name,statusText(device,active),toggle(id,name,active))}${swatches(device.colors,device.colors==='color'?ambientColors:poolColors,'Cor da '+name.toLowerCase())}</div>`;
   if(id==='carregador'){
-    const {status}=energy.charger;
-    if(compact)return row(bubble(visual,energy.charger.power?'green':''),name,`${status} · bateria ${carLevel}%`,toggle(id,name,active));
-    return `<div class="equipment">${row(bubble(visual,energy.charger.power?'green':''),name,`${status}${energy.charger.power?' · '+kw(energy.charger.power):''} · carro a ${carLevel}%`,toggle(id,name,active))}
-      <div class="charge-options"><label>Início<input type="time" data-setting="chargeStart" value="${state.chargeStart}"></label><label>Fim<input type="time" data-setting="chargeEnd" value="${state.chargeEnd}"></label><label>Limite<select data-setting="chargeLimit">${[60,70,80,90,100].map(value=>`<option value="${value}" ${value===state.chargeLimit?'selected':''}>${value}%</option>`).join('')}</select></label></div>
-      <p class="charge-clock">Tarifa bi-horária · hora da simulação ${demoTime()}</p></div>`;
+    const {status,power}=energy.charger;
+    return row(bubble(visual,power?'green':''),name,`${status}${power?' · '+kw(power):''} · carro a ${carLevel}%`,toggle(id,name,active));
   }
   if(type==='cover'){
     const verb=active?'Fechar':'Abrir';
@@ -252,7 +197,6 @@ function deviceRow(device,compact=false){
     const verb=active?'Fechar':'Abrir';
     return row(bubble(visual,active?'green':'warm'),name,active?'Aberta · água disponível':'Fechada',`<button class="action" aria-label="${verb} a válvula de água" data-toggle="${id}">${verb}</button>`);
   }
-  if(type==='media')return row(bubble(visual,tone),name,active?'A tocar · Lista Verão IntegroLink':'Em pausa',toggle(id,name,active));
   if(type==='climate'){
     const target=state.targets[id];
     const info=`${device.now} · alvo ${target} °C`;
@@ -269,61 +213,49 @@ const eventList=(events,empty)=>events.length?`<ul class="group events">${events
 function home(){
   const energy=state.energy;
   const lights=devices.filter(device=>device.type==='light'&&isOn(device.id)).length;
-  const [,modeLabel,modeDetail]=alarmMode();
-  return `${heading(state.night?'Boa noite':'Boa tarde','A tua casa, em tempo real.')}
-    <div class="summary">
-      ${stat('temperatura','Interior · '+(state.night?'17':'26')+' °C lá fora','22,5 °C')}
-      ${stat('luz','Luzes acesas',String(lights),lights?'warm':'')}
-      ${stat('sol',state.night?'Produção solar':'A produzir',kw(energy.solar),'green')}
-      ${stat('energia','Consumo agora',kw(energy.load))}
-    </div>
-    <div class="group mode-control">${row(bubble('seguranca',state.alarm==='off'?'green':'warm'),'Modo da casa',modeDetail)}${segmented('Modo da casa','alarm',alarmModes,state.alarm)}</div>
-    ${section('Cenários',`<div class="tiles scenes">${scenes.map(scene=>`<button class="tile scene" data-scene="${scene.id}" aria-pressed="${state.scene===scene.id}">${bubble(scene.icon,'lilac')}<strong>${scene.name}</strong></button>`).join('')}</div>`)}
-    ${section('Favoritos',group(quickIds.map(id=>byId[id]),true),'<a class="text-link" href="#divisoes">Ver divisões</a>')}
-    ${section('Agora',`<div class="group">${deviceRow(byId.carregador,true)}${row(bubble('piscina',isOn('cobertura')?'green':''),'Piscina',`${isOn('cobertura')?'Descoberta':'Coberta'} · água a 26 °C · filtração ${isOn('bomba')?'ligada':'desligada'}`,'<a class="action" href="#divisoes/piscina">Abrir</a>')}${deviceRow(byId.bateria)}</div>`)}`;
+  const [,modeLabel]=alarmMode();
+  const status=`${lights} ${lights===1?'luz acesa':'luzes acesas'} · alarme ${modeLabel.toLowerCase()} · ${energy.solar?kw(energy.solar)+' de sol':'bateria a '+state.batteryLevel+'%'}`;
+  const shortcut=id=>{
+    const device=byId[id],active=isOn(id);
+    return `<button class="tile shortcut" data-toggle="${id}" aria-pressed="${active}">${bubble(device.icon,active?(device.type==='light'?'warm':'green'):'')}<strong>${device.short}</strong><span>${statusText(device,active)}</span></button>`;
+  };
+  return `${heading(state.night?'Boa noite':'Boa tarde',status)}
+    ${section('Cenários',`<div class="tiles scenes big">${scenes.map(scene=>`<button class="tile scene" data-scene="${scene.id}" aria-pressed="${state.scene===scene.id}">${bubble(scene.icon,'lilac')}<strong>${scene.name}</strong><span>${scene.detail}</span></button>`).join('')}</div>`)}
+    ${section('Atalhos',`<div class="tiles shortcuts">${quickIds.map(shortcut).join('')}</div>`)}`;
 }
 function roomView(room){
   if(room){
     const list=devices.filter(device=>device.room===room.id);
     return `<a class="text-link back" href="#divisoes">${icon('back',16)} Divisões</a>${heading(room.name,floors.find(([id])=>id===room.floor)[1])}
-      ${group(list)}
-      ${['exterior','entrada','garagem','piscina'].includes(room.id)?section('Vigilância','<a class="action" href="#seguranca">Ver câmaras e sensores</a>'):''}`;
+      ${group(list)}${room.id==='entrada'?`<div class="group">${row(bubble('porta',state.door?'warm':''),'Porta da entrada',state.door?'Aberta':'Fechada',`<button class="action" data-event="door">${state.door?'Fechar':'Abrir'}</button>`)}</div>`:''}`;
   }
-  return `${heading('Divisões','Escolhe uma divisão. A casa mostra o piso e aproxima-se automaticamente.')}
+  return `${heading('Divisões','Escolhe uma divisão e a casa aproxima-se.')}
     ${floors.map(([floor,label])=>section(label,`<div class="tiles">${rooms.filter(item=>item.floor===floor).map(item=>{
-      const list=devices.filter(device=>device.room===item.id&&device.type!=='info'&&!device.auto);
+      const list=devices.filter(device=>device.room===item.id);
       const active=list.filter(device=>isOn(device.id)&&!['cover','lock','valve'].includes(device.type)).length;
-      return `<a class="tile room" href="#divisoes/${item.id}">${bubble(item.icon,active?'warm':'')}<strong>${item.name}</strong><span>${active?`${active} ${active===1?'ligado':'ligados'} · `:''}${list.length} controlos</span></a>`;
+      return `<a class="tile room" href="#divisoes/${item.id}">${bubble(item.icon,active?'warm':'')}<strong>${item.name}</strong><span>${active?`${active} ${active===1?'ligado':'ligados'}`:`${list.length} ${list.length===1?'controlo':'controlos'}`}</span></a>`;
     }).join('')}</div>`)).join('')}`;
 }
 function security(){
-  const [,modeLabel,modeDetail]=alarmMode();
+  const [,,modeDetail]=alarmMode();
   const visitor=state.visitor&&!state.visitor.admitted;
   const intercom=visitor?section('Videoporteiro',`<div class="group intercom">
       <div class="camera-preview"><img id="bell-frame" alt="Imagem simulada do videoporteiro"><span>Ao vivo · portão</span></div>
       ${row(bubble('sino','warm'),'Está alguém ao portão','Estafeta com uma encomenda')}
       <div class="intercom-actions"><button class="action primary" data-visitor="admit">Abrir portão</button><button class="action" data-visitor="dismiss">Dispensar</button></div>
     </div>`):'';
-  return `${heading('Segurança','Alarme, câmaras e sensores da casa.')}
-    <div class="group alarm-card ${state.alarm}">${row(bubble('seguranca',state.alarm==='off'?'green':'warm'),modeDetail,state.alarm==='off'?'Os sensores registam atividade sem disparar o alarme.':'Movimento, aberturas e luzes ligadas na casa geram avisos.')}${segmented('Modo do alarme','alarm',alarmModes,state.alarm)}</div>
+  const camera=visitor?'':section('Câmara do jardim',`<div class="group"><div class="camera-preview"><img id="camera-frame" alt="Vista simulada da câmara do jardim"><span>Ao vivo · Jardim</span>${state.cameraEvent&&Date.now()-state.cameraEvent<5000?'<b class="detected">Movimento</b>':''}</div></div>`);
+  return `${heading('Segurança','Alarme, câmara e sensores.')}
+    <div class="group alarm-card ${state.alarm}">${row(bubble('seguranca',state.alarm==='off'?'green':'warm'),modeDetail,state.alarm==='off'?'A casa regista movimento sem disparar.':'Movimento e aberturas geram avisos.')}${segmented('Modo do alarme','alarm',alarmModes,state.alarm)}</div>
     ${intercom}
-    ${section('Câmaras',`<div class="group">
-      ${segmented('Escolher câmara','cam',Object.entries(cameraNames),state.camera)}
-      <div class="camera-preview"><img id="camera-frame" alt="Vista simulada da câmara ${cameraNames[state.camera].toLowerCase()}"><span>Ao vivo · ${cameraNames[state.camera]}</span>${state.cameraEvent&&Date.now()-state.cameraEvent<5000&&state.camera==='jardim'?'<b class="detected">Movimento</b>':''}</div>
-    </div>`)}
-    ${section('Experimentar',`<div class="tiles sim">
-      <button class="tile scene" data-event="motion">${bubble('pessoa','warm')}<strong>Movimento no jardim</strong></button>
+    ${section('Experimenta',`<div class="tiles sim">
       <button class="tile scene" data-event="bell">${bubble('sino','lilac')}<strong>Tocar à campainha</strong></button>
-      <button class="tile scene" data-event="smoke">${bubble('fumo','warm')}<strong>Fumo na cozinha</strong></button>
+      <button class="tile scene" data-event="motion">${bubble('pessoa','warm')}<strong>Movimento no jardim</strong></button>
       <button class="tile scene" data-event="flood">${bubble('agua')}<strong>Fuga de água</strong></button>
     </div>`)}
-    ${section('Sensores e acessos',`<div class="group">
-      ${row(bubble('fumo',state.smoke?'warm':'green'),'Detetor de fumo · cozinha',state.smoke?'Fumo detetado':'Sem deteção',state.smoke?'<button class="action" data-resolve="smoke">Repor</button>':'')}
-      ${row(bubble('agua',state.flood?'warm':'green'),'Sensor de inundação · lavandaria',state.flood?'Água detetada':'Seco',state.flood?'<button class="action" data-resolve="flood">Resolver</button>':'')}
-      ${row(bubble('porta'),'Porta da entrada',state.door?'Aberta':'Fechada',`<button class="action" data-event="door">${state.door?'Fechar':'Abrir'}</button>`)}
-      ${deviceRow(byId.fechadura)}${deviceRow(byId['portao-entrada'])}${deviceRow(byId.portao)}
-    </div>`)}
-    ${section('Avisos',eventList(state.events.filter(event=>event.alert),'Os avisos aparecem aqui. Arma o alarme e experimenta um sensor.'),'<a class="text-link" href="#atividade">Atividade</a>')}`;
+    ${camera}
+    ${state.flood?section('Sensor de inundação',`<div class="group">${row(bubble('agua','warm'),'Água na lavandaria','A válvula fechou sozinha','<button class="action" data-resolve="flood">Resolver</button>')}</div>`):''}
+    ${state.events.some(event=>event.alert)?section('Avisos',eventList(state.events.filter(event=>event.alert).slice(0,3),'')):''}`;
 }
 function flowDiagram(e){
   const tone={solar:'#e0a32b',grid:'#6c7f99',battery:'#2f9e6e'};
@@ -349,37 +281,24 @@ function flowDiagram(e){
 function energy(){
   const e=state.energy;
   const samples=[18.4,21.6,15.2,22.8,24.1,19.7,state.night?23.4:14.2];
-  const max=Math.max(...Object.values(e.parts),1);
-  return `${heading('Energia','Produção, bateria e consumo mudam com cada comando.')}
+  return `${heading('Energia','A casa usa primeiro o sol, depois a bateria.')}
     <div class="group chart-panel">${flowDiagram(e)}</div>
-    ${section('Consumo por área',`<div class="group breakdown">${Object.entries(e.parts).map(([label,watts])=>`<div class="bar-row"><span>${label}</span><div class="track"><i style="--width:${watts/max*100}%"></i></div><strong>${watts?kw(watts):'—'}</strong></div>`).join('')}</div>`)}
-    ${section('Últimos 7 dias',`<div class="group chart-panel"><p>Produção solar simulada · kWh</p><div class="chart">
+    ${group([byId.carregador],true)}
+    ${section('Últimos 7 dias',`<div class="group chart-panel"><p>Produção solar · kWh</p><div class="chart">
       ${samples.map((value,i)=>`<div class="bar-col" aria-label="${number(value)} kWh"><span class="bar ${i===6?'today':''}" style="--height:${value/26*100}%" title="${number(value)} kWh"></span><span>${['Seg','Ter','Qua','Qui','Sex','Sáb','Hoje'][i]}</span></div>`).join('')}
-    </div></div>`)}
-    ${section('Equipamentos',group(['solar','bateria','carregador','agua-quente','clima','piscina-calor','bomba'].map(id=>byId[id])))}`;
-}
-function more(){
-  return `${heading('Mais')}
-    ${section('Automatizações',group(devices.filter(device=>device.auto)))}
-    ${section('Demonstração',`<div class="group">
-      <a class="row menu-row" href="#atividade">${bubble('atividade')}<div class="row-text"><strong>Atividade</strong><span>Comandos, cenários e avisos</span></div>${icon('next',16)}</a>
-      ${row(bubble('reset'),'Repor demonstração','Voltar ao estado inicial','<button class="action" data-reset>Repor</button>')}
-    </div>`)}
-    ${section('Sobre esta demonstração','<div class="group info"><p>A casa, os consumos e as imagens das câmaras são simulados. Numa instalação real, a IntegroLink integra os equipamentos de cada marca num único sistema e numa só app.</p><p>As funções disponíveis dependem do modelo de cada equipamento instalado.</p><a class="text-link" href="https://integrolink.pt" target="_blank" rel="noopener">Visitar IntegroLink ↗</a></div>')}`;
+    </div></div>`)}`;
 }
 
 // ---------- Estado e eventos ----------
 function render(){
   const {page,room}=route();
-  const active=page==='atividade'?'mais':page;
   for(const link of nav.querySelectorAll('a')){
-    if(link.dataset.page===active)link.setAttribute('aria-current','page');
+    if(link.dataset.page===page)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
   state.energy=computeEnergy();
   state.charging=state.energy.charger.power>0;
-  const screens={casa:home,divisoes:()=>roomView(room),seguranca:security,energia:energy,mais:more,
-    atividade:()=>`<a class="text-link back" href="#mais">${icon('back',16)} Mais</a>`+heading('Atividade')+eventList(state.events,'Experimenta um comando para ver aqui a atividade desta sessão.')};
+  const screens={casa:home,divisoes:()=>roomView(room),seguranca:security,energia:energy};
   const scrollTop=scroll.scrollTop;
   view.innerHTML=screens[page]();
   scroll.scrollTop=scrollTop;
@@ -401,7 +320,7 @@ function refreshCameras(){
   const frame=view.querySelector('#camera-frame');
   const bell=view.querySelector('#bell-frame');
   if(!frame&&!bell)return clearInterval(cameraTimer);
-  if(frame){const url=house?.capture(state.camera);if(url)frame.src=url;}
+  if(frame){const url=house?.capture('jardim');if(url)frame.src=url;}
   if(bell){const url=house?.capture('entrada');if(url)bell.src=url;}
 }
 function log(text,kind,alert=false){
@@ -434,8 +353,8 @@ function raise(text,kind){
 function scheduleGateClose(){
   for(const [id,delay] of [['portao',9000],['portao-entrada',11000]]){
     clearTimeout(gateTimers[id]);
-    if(state.values[id]&&state.values['portao-auto'])gateTimers[id]=setTimeout(()=>{
-      if(!state.values[id]||!state.values['portao-auto'])return;
+    if(state.values[id])gateTimers[id]=setTimeout(()=>{
+      if(!state.values[id])return;
       toggleDevice(id,'auto');render();
     },delay);
   }
@@ -445,8 +364,7 @@ function toggleDevice(id,source){
   if(!device||device.type==='info')return;
   const active=state.values[id]=!state.values[id];
   state.scene=null;
-  if(['portao','portao-entrada','portao-auto'].includes(id))scheduleGateClose();
-  if(id==='presenca'&&active&&state.door)state.values['entrada-luz']=true;
+  if(['portao','portao-entrada'].includes(id))scheduleGateClose();
   const intrusion=source==='house'&&device.type==='light'&&active&&state.alarm==='away';
   const origin=source==='house'?'Casa 3D':source==='auto'?'Automatização':'App';
   if(intrusion)raise(device.name+' ligada durante a ausência',origin);
@@ -460,7 +378,7 @@ function setAlarm(mode){
 function setNight(night){
   state.night=night;
   log(night?'Anoiteceu · hora simulada 23:30':'Amanheceu · hora simulada 13:30','Hora do dia');
-  if(night&&state.values['auto-anoitecer']){
+  if(night){
     setAll(state,shutters,false);
     state.values['exterior-luz']=true;
     log('Ao anoitecer · estores fechados e jardim iluminado','Automatização');
@@ -470,31 +388,22 @@ function simulate(event){
   if(event==='door'){
     if(!state.door&&state.values.fechadura){state.values.fechadura=false;log('Fechadura destrancada','Fechadura');}
     state.door=!state.door;
-    if(state.door&&state.values.presenca)state.values['entrada-luz']=true;
+    if(state.door)state.values['entrada-luz']=true;
     if(state.door&&state.alarm!=='off')raise('Porta da entrada aberta com o alarme ligado','Sensor de abertura');
     else log('Porta da entrada '+(state.door?'aberta':'fechada'),'Sensor de abertura');
   }else if(event==='motion'){
-    state.cameraEvent=Date.now();state.camera='jardim';
+    state.cameraEvent=Date.now();
     if(state.alarm!=='off')raise('Movimento detetado no jardim','Câmara do jardim');
     else log('Movimento no jardim','Câmara do jardim');
   }else if(event==='bell'){
     clearTimeout(visitorTimer);
-    state.visitor={at:Date.now(),admitted:0};state.camera='entrada';
+    state.visitor={at:Date.now(),admitted:0};
     log('Tocaram à campainha','Videoporteiro');
     notify('Está alguém ao portão. Toca aqui para ver.','seguranca',5200);
-  }else if(event==='smoke'){
-    state.smoke=true;state.smokeAt=Date.now();
-    log('Fumo detetado na cozinha','Detetor de fumo',true);
-    if(state.values['auto-fumo']){
-      setAll(state,[...shutters,'suite-cortinas'],true);
-      for(const device of devices)if(device.type==='light'&&device.room&&!['exterior','piscina'].includes(device.room))state.values[device.id]=true;
-      setAll(state,['clima','clima-suite','clima-quarto','exaustor'],false);
-      log('Estores abertos, luzes acesas e ar condicionado desligado','Automatização');
-    }
   }else if(event==='flood'){
     state.flood=true;
     log('Água detetada na lavandaria','Sensor de inundação',true);
-    if(state.values['auto-agua']&&state.values.valvula){state.values.valvula=false;log('Válvula de água fechada','Automatização');}
+    if(state.values.valvula){state.values.valvula=false;log('Válvula de água fechada','Automatização');}
   }
 }
 function reset(){
@@ -525,7 +434,6 @@ house=createHouse({
   onRoom:id=>{location.hash='divisoes/'+id;},
   onDevice:id=>{toggleDevice(id,'house');render();},
   onDoor:()=>{simulate('door');render();},
-  onCamera:id=>{showModel(false);state.camera=id;if(location.hash!=='#seguranca')location.hash='seguranca';else render();},
   onLevel:()=>{if(route().room)location.hash='divisoes';},
 });
 document.querySelector('#house-overview').addEventListener('click',()=>{
@@ -537,7 +445,7 @@ document.querySelector('#house-zoom-out').addEventListener('click',()=>house?.zo
 view.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
-  const {toggle:deviceId,scene,step,event:eventId,color,poolColor,alarm,cam,visitor,resolve}=button.dataset;
+  const {toggle:deviceId,scene,step,event:eventId,color,poolColor,alarm,visitor,resolve}=button.dataset;
   if(deviceId)toggleDevice(deviceId,'app');
   else if(alarm)setAlarm(alarm);
   else if(color){state.color=color;state.values.rgb=true;state.scene=null;}
@@ -552,7 +460,6 @@ view.addEventListener('click',event=>{
     state.targets[id]=Math.max(device.min,Math.min(device.max,state.targets[id]+Number(delta)));
     log(device.name+' · alvo '+state.targets[id]+' °C','App');
   }else if(eventId)simulate(eventId);
-  else if(cam)state.camera=cam;
   else if(visitor==='admit'&&state.visitor){
     state.visitor.admitted=Date.now();
     log('Portão pedonal aberto pelo videoporteiro','App');
@@ -560,8 +467,7 @@ view.addEventListener('click',event=>{
     clearTimeout(visitorTimer);
     visitorTimer=setTimeout(()=>{state.visitor=null;log('Encomenda entregue à porta','Videoporteiro');render();},7800);
   }else if(visitor==='dismiss'){state.visitor=null;log('Visita dispensada','Videoporteiro');}
-  else if(resolve==='smoke'){state.smoke=false;state.smokeAt=0;log('Detetor de fumo reposto','Segurança');}
-  else if(resolve==='flood'){state.flood=false;log('Sensor de inundação reposto','Segurança');}
+  else if(resolve==='flood'){state.flood=false;state.values.valvula=true;log('Sensor de inundação reposto','Segurança');}
   else if(button.hasAttribute('data-reset'))reset();
   else return;
   const attr=Object.keys(button.dataset)[0];
@@ -569,15 +475,6 @@ view.addEventListener('click',event=>{
   render();
   const key=attr.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase());
   view.querySelector(`[data-${key}="${value}"]`)?.focus({preventScroll:true});
-});
-view.addEventListener('change',event=>{
-  const field=event.target;
-  const key=field.dataset.setting;
-  if(!key||!field.value)return;
-  state[key]=key==='chargeLimit'?Number(field.value):field.value;
-  log('Horário ou limite do carregador atualizado','App');
-  render();
-  view.querySelector(`[data-setting="${key}"]`)?.focus({preventScroll:true});
 });
 window.addEventListener('hashchange',()=>{scroll.scrollTop=0;render();});
 document.addEventListener('fullscreenchange',()=>fullscreen.setAttribute('aria-label',document.fullscreenElement?'Sair do ecrã inteiro':'Ecrã inteiro'));

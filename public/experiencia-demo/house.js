@@ -857,7 +857,7 @@ export function createHouse({host,labels,rooms,devices,icon,onRoom,onDevice,onDo
     blinds.push({id,g});
   }
   for(let i=0;i<5;i++){const a=-7.7+i*2.08;blind(L0,'x',4.22,a+.02,a+2.06,2.75,2.75,'sala-estore');}
-  blind(L0,'z',-8.22,-4.6,-2.4,2.5,1.9,'office-estore');
+  blind(L0,'z',-8.22,-4.6,-2.4,2.5,1.9,'sala-estore');
   blind(L1,'x',4.22,-7.6,-2.4,F1+2.75,2.75,'suite-estore');
   blind(L1,'x',4.22,-1.4,2.4,F1+2.7,1.9,'quarto-estore');
 
@@ -955,29 +955,18 @@ export function createHouse({host,labels,rooms,devices,icon,onRoom,onDevice,onDo
     ['sala',0,'device','sala-luz',[-2.6,2.25,1.6]],
     ['sala',0,'device','tv',[-7.45,2.4,1.5]],
     ['sala',0,'device','sala-estore',[-2.5,3.2,4.35]],
-    ['cozinha',0,'device','cozinha-luz',[1,2.75,-3.05]],
-    ['escritorio',0,'device','office-luz',[-6,2.9,-3.5]],
-    ['tecnica',0,'device','tecnica-luz',[-2.5,2.95,-3.5]],
     ['garagem',0,'device','garagem-luz',[5.6,2.95,-3.2]],
     ['garagem',0,'device','carregador',[3.4,1.75,-3.3]],
     ['garagem','ext','device','portao',[8.55,3.15,-3.3]],
     ['entrada',0,'device','entrada-luz',[6,2.8,1.7]],
     ['entrada','ext','door',null,[8.7,1.9,1.6]],
     ['suite',1,'device','suite-luz',[-5,F1+2.9,1]],
-    ['suite',1,'device','suite-cortinas',[-5,F1+2.2,3.55]],
     ['quarto',1,'device','quarto-luz',[.5,F1+2.95,1.2]],
-    ['banho',1,'device','banho-luz',[-6,F1+2.95,-3.8]],
-    ['banho',1,'device','toalheiro',[-4.35,F1+1.75,-4.1]],
     ['exterior','ext','device','exterior-luz',[12,3.6,9.5]],
-    ['exterior','ext','device','rega',[14.2,1,12.2]],
     ['exterior','ext','device','portao-entrada',[20,2.3,-3.4]],
-    ['exterior','ext','device','pergola-lamelas',[-6.4,3.35,5.6]],
-    ['exterior','ext','device','pergola',[-4.4,3.35,5.6]],
+    ['exterior','ext','device','pergola',[-5.4,3.35,5.6]],
     ['piscina','ext','device','piscina-luz',[-2.2,.7,11]],
     ['piscina','ext','device','cobertura',[2.2,.7,11]],
-    ['exterior','ext','camera','jardim',[-8.35,3.35,4.4]],
-    ['exterior','ext','camera','entrada',[20.4,2.1,2.7]],
-    ['garagem','ext','camera','garagem',[8.45,3.5,-.6]],
   ];
   const markers=[];
   function addMarker(room,level,kind,id,position){
@@ -1283,16 +1272,16 @@ export function createHouse({host,labels,rooms,devices,icon,onRoom,onDevice,onDo
     tmpColor.set(S.poolColor||'#3fd0ff');
     mat.water.emissive.setHex(0x1b9cc0).lerp(tmpColor,poolOn);mat.water.emissiveIntensity=(1-n)*(1-poolOn)*.3+poolOn*(.6+.2*n);
     mat.poolTile.emissive.copy(tmpColor);mat.poolTile.emissiveIntensity=poolOn*(.3+.2*n);
-    if(!reduced){T.caustics.offset.x=(time*(on('bomba')?.00005:.00002))%1;T.caustics.offset.y=Math.sin(time*.0003)*.03;}
+    if(!reduced){T.caustics.offset.x=(time*(on('cobertura')?.00005:.00002))%1;T.caustics.offset.y=Math.sin(time*.0003)*.03;}
     poolCover.scale.z=lerp(poolCover.scale.z,on('cobertura')?.02:1,kMove);
 
     // Estores, cortinas, portões e portas
     for(const {id,g} of blinds)g.scale.y=lerp(g.scale.y,on(id)?.02:1,kMove);
-    const curtainScale=on('suite-cortinas')?.14:1;
+    const curtainScale=.14;
     curtainL.scale.x=lerp(curtainL.scale.x,curtainScale,kMove);curtainR.scale.x=curtainL.scale.x;
     garageDoor.scale.y=lerp(garageDoor.scale.y,on('portao')?.05:1,kMove);
     gate.position.z=lerp(gate.position.z,on('portao-entrada')?-5.75:-1,kMove*.8);
-    for(const slat of louvreList)slat.rotation.z=lerp(slat.rotation.z,on('pergola-lamelas')?1.25:0,kMove);
+    for(const slat of louvreList)slat.rotation.z=lerp(slat.rotation.z,1.25,kMove);
     // Visitante
     const visit=S.visitor;
     let walkT=-1;
@@ -1380,7 +1369,7 @@ export function createHouse({host,labels,rooms,devices,icon,onRoom,onDevice,onDo
       let visible=marker.level==='ext'||marker.level===level;
       if(marker.level===1&&!L1.visible)visible=false;
       if(focused&&marker.room!==focused)visible=false;
-      if(!focused&&marker.kind==='room'&&level==='all'&&marker.level!=='ext')visible=false;
+      if(!focused&&marker.kind==='room'&&level==='all')visible=false;
       let x=0,y=0;
       if(visible){
         projector.copy(marker.position);
